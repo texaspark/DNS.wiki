@@ -28,6 +28,30 @@ bind.keys  db.empty    named.conf.default-zones  zones
 db.0       db.local    named.conf.local          zones.rfc1918
 db.127     db.root     named.conf.options
 db.255     named.conf  rndc.key
+pivotal@ns1:/etc/bind$ cat named.conf.local
+//
+// Do any local configuration here
+//
+
+// Consider adding the 1918 zones here, if they are not used in your
+// organization
+//include "/etc/bind/zones.rfc1918";
+
+zone "cfpush.net" {
+        type master;
+        file "/etc/bind/zones/db.cfpush.net";
+};
+
+zone "pcf.sec.co.kr" {
+        type master;
+        file "/etc/bind/zones/db.pcf.sec.co.kr";
+};
+
+pivotal@ns1:/etc/bind$ ls
+bind.keys  db.empty    named.conf.default-zones  zones
+db.0       db.local    named.conf.local          zones.rfc1918
+db.127     db.root     named.conf.options
+db.255     named.conf  rndc.key
 
 pivotal@ns1:/etc/bind$ cd zones
 pivotal@ns1:/etc/bind/zones$ ls
