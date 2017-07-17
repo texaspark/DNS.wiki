@@ -28,7 +28,7 @@ bind.keys  db.empty    named.conf.default-zones  zones
 db.0       db.local    named.conf.local          zones.rfc1918
 db.127     db.root     named.conf.options
 db.255     named.conf  rndc.key
-pivotal@ns1:/etc/bind$ ^C
+
 pivotal@ns1:/etc/bind$ cd zones
 pivotal@ns1:/etc/bind/zones$ ls
 db.16.172  db.cfpush.net  db.pcf.sec.co.kr
